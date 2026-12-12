@@ -1,0 +1,16 @@
+-- =====================================================================
+-- 【已废弃】本文件不再使用。
+--
+-- 原 schema.sql 是zmm早期独立设计的 6 表库(knowledge_qa)。
+-- 团队已统一到tcy的 15 表设计，建库建表请改用tcy的：
+--
+--     sql/01_schema.sql   （数据库 ai_kb_qa，15 张表）
+--
+-- 执行顺序：
+--   1) mysql -uroot -p --default-character-set=utf8mb4 < sql/01_schema.sql
+--   2) mysql -uroot -p --default-character-set=utf8mb4 < sql/03_generate_data.sql
+--   3) mysql -uroot -p --default-character-set=utf8mb4 < sql/02_stored_procedures_triggers.sql
+--
+-- 若本地还残留旧的 knowledge_qa 库，可手动删除：
+--   DROP DATABASE IF EXISTS knowledge_qa;
+-- =====================================================================
