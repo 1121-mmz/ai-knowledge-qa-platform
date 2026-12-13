@@ -1,5 +1,10 @@
-# Vue 3 + Vite
+# AI 知识库前端
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Vue 3 + Vite 前端，连接 `http://127.0.0.1:8080/api` 的 Spring Boot 后端。
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+```powershell
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+环境变量示例见 `.env.example`。界面结构、视觉系统和浏览器验收记录见 `DESIGN.md`。

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dingxirun.kbqa.mapper.DocumentMapper">
+    <select id="selectDocumentPage" resultType="com.dingxirun.kbqa.vo.DocumentVO">
+        SELECT d.doc_id,
+               d.kb_id,
+               d.category_id,
+               d.uploader_id,
+               d.title,
+               d.source_type,
+               d.file_size,
+               d.chunk_count,
+               d.status,
+               d.created_at,
+               d.updated_at,
+               kb.kb_name,
+               c.category_name,
+               u.real_name AS uploader_name,
+               (
+                   SELECT GROUP_CONCAT(t.tag_name ORDER BY t.tag_name SEPARATOR ',')
+                   FROM document_tag dt
+                   JOIN tag t ON t.tag_id = dt.tag_id
+                   WHERE dt.doc_id = d.doc_id
+               ) AS tag_names
+        FROM document d
+        LEFT JOIN knowledge_base kb ON kb.kb_id = d.kb_id
+        LEFT JOIN category c ON c.category_id = d.category_id
+        LEFT JOIN sys_user u ON u.user_id = d.uploader_id
+        WHERE d.deleted = 0
+        <if test="onlyPublished">
+            AND d.status = 1
+        </if>
+        <if test="q.kbId != null">
+            AND d.kb_id = #{q.kbId}
+        </if>
+        <if test="q.categoryId != null">
+            AND d.category_id = #{q.categoryId}
+        </if>
+        <if test="q.status != null">
+            AND d.status = #{q.status}
+        </if>
+        <if test="q.uploaderId != null">
+            AND d.uploader_id = #{q.uploaderId}
+        </if>
+        <if test="q.keyword != null and q.keyword != ''">
+            AND d.title LIKE CONCAT('%', #{q.keyword}, '%')
+        </if>
+        <if test="q.createdFrom != null">
+            AND d.created_at &gt;= #{q.createdFrom}
+        </if>
+        <if test="q.createdTo != null">
+            AND d.created_at &lt;= #{q.createdTo}
+        </if>
+        ORDER BY d.created_at DESC, d.doc_id DESC
+    </select>
+</mapper>

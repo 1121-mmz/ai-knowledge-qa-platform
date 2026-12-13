@@ -1,6 +1,7 @@
-from fastapi import FastAPI, Query, HTTPException, UploadFile, File
+from fastapi import FastAPI, Query, HTTPException, UploadFile, File, Form
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 import ollama
 import json
 import time
@@ -12,7 +13,6 @@ from langchain_ollama import OllamaEmbeddings
 
 app = FastAPI(title="知识库RAG服务")
 
-# ========== CORS（前端 Vite 端口跨域访问必需） ==========
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -21,23 +21,22 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ========== 持久化配置 ==========
 SESSION_FILE = "sessions.json"
 CHROMA_PATH = "./chroma_db"
 UPLOAD_DIR = "./upload"
-MODEL_NAME = "qwen:4b"           # 对话模型
-EMBED_MODEL = "nomic-embed-text"  # 向量模型
-MAX_HISTORY = 20                  # 多轮对话最多携带的历史消息条数
+MODEL_NAME = "qwen:4b"
+EMBED_MODEL = "nomic-embed-text"
+MAX_HISTORY = 20
 
 os.makedirs(CHROMA_PATH, exist_ok=True)
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-# ========== 向量库初始化 ==========
 embedding = OllamaEmbeddings(model=EMBED_MODEL)
 chroma_client = chromadb.PersistentClient(path=CHROMA_PATH)
 collection = chroma_client.get_or_create_collection(name="knowledge_base")
+text_splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=100)
 
-# ========== 会话持久化（json 文件） ==========
+
 def load_sessions():
     try:
         if os.path.exists(SESSION_FILE):
@@ -57,15 +56,29 @@ def save_sessions(data):
 session_store = load_sessions()
 
 
-# ========== 会话接口（持久化到 json） ==========
+class HistoryMessage(BaseModel):
+    role: str
+    content: str
+
+
+class ChatAskRequest(BaseModel):
+    sessionId: int | None = None
+    kbId: int | None = None
+    query: str
+    history: list[HistoryMessage] = []
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "model": MODEL_NAME, "embedding": EMBED_MODEL}
+
+
 @app.post("/session/create")
 def create_session():
     sid = str(int(time.time() * 1000)) + str(os.urandom(2).hex())
     session_store[sid] = {
         "title": "新对话",
-        "messages": [
-            {"role": "assistant", "content": "您好，请问有什么能帮助你的？"}
-        ],
+        "messages": [{"role": "assistant", "content": "您好，请问有什么能帮助你的？"}],
         "updatedAt": time.time(),
     }
     save_sessions(session_store)
@@ -82,7 +95,6 @@ def list_session():
         }
         for sid, info in session_store.items()
     ]
-    # 最近对话排在前面
     res.sort(key=lambda x: x["updatedAt"], reverse=True)
     return {"data": res}
 
@@ -96,28 +108,28 @@ def get_session_msg(sid: str):
 
 @app.delete("/session/delete/{sid}")
 def del_session(sid: str):
-    if sid in session_store:
-        del session_store[sid]
-        save_sessions(session_store)
+    session_store.pop(sid, None)
+    save_sessions(session_store)
     return {"ok": True}
 
 
-# ========== RAG 文档上传、入库 ==========
-text_splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=100)
-
-
 @app.post("/upload")
-async def upload_file(file: UploadFile = File(...)):
+async def upload_file(
+    file: UploadFile = File(...),
+    doc_id: str | None = Form(None),
+    kb_id: str | None = Form(None),
+    title: str | None = Form(None),
+):
     filename = file.filename or "unknown"
     suffix = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
     if suffix not in ("pdf", "txt", "md"):
         raise HTTPException(status_code=400, detail="只支持 pdf/txt/md 格式")
 
-    save_path = os.path.join(UPLOAD_DIR, filename)
+    safe_name = f"{doc_id}_{filename}" if doc_id else filename
+    save_path = os.path.join(UPLOAD_DIR, safe_name)
     with open(save_path, "wb") as f:
         f.write(await file.read())
 
-    # 解析文本
     try:
         if suffix == "pdf":
             reader = PdfReader(save_path)
@@ -133,33 +145,54 @@ async def upload_file(file: UploadFile = File(...)):
     if not contents:
         raise HTTPException(status_code=400, detail="未解析到有效文本")
 
-    # 用时间戳前缀避免同名文件重复上传时 id 冲突
     stamp = int(time.time() * 1000)
     try:
         vectors = embedding.embed_documents(contents)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"向量化失败（请确认 ollama 已拉取 {EMBED_MODEL} 模型）：{e}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"向量化失败（请确认 ollama 已拉取 {EMBED_MODEL} 模型）：{e}",
+        )
 
+    metadata_base = {
+        "source": filename,
+        "doc_id": doc_id or "",
+        "kb_id": kb_id or "",
+        "title": title or filename,
+    }
     collection.add(
         embeddings=vectors,
         documents=contents,
-        metadatas=[{"source": filename} for _ in contents],
-        ids=[f"{stamp}_{filename}_{i}" for i in range(len(contents))],
+        metadatas=[metadata_base.copy() for _ in contents],
+        ids=[f"{doc_id or stamp}_{i}" for i in range(len(contents))],
     )
-    return {"code": 200, "msg": f"{filename} 上传并入库成功", "chunk_count": len(contents)}
+    return {
+        "code": 200,
+        "msg": f"{filename} 上传并入库成功",
+        "chunk_count": len(contents),
+    }
 
 
-# ========== 文档列表、清空知识库 ==========
 @app.get("/doc/list")
 def doc_list():
     all_data = collection.get()
     sources = set()
-    metas = all_data.get("metadatas")
-    if metas is not None:
-        for meta in metas:
-            if meta and isinstance(meta.get("source"), str):
-                sources.add(meta["source"])
+    for meta in all_data.get("metadatas") or []:
+        if meta and isinstance(meta.get("source"), str):
+            sources.add(meta["source"])
     return {"data": list(sources)}
+
+
+@app.delete("/doc/delete")
+def delete_doc(doc_id: str | None = Query(None), source: str | None = Query(None)):
+    if not doc_id and not source:
+        raise HTTPException(status_code=400, detail="doc_id 或 source 至少提供一个")
+    where = {"doc_id": doc_id} if doc_id else {"source": source}
+    result = collection.get(where=where)
+    ids = result.get("ids") or []
+    if ids:
+        collection.delete(ids=ids)
+    return {"ok": True, "deleted": len(ids)}
 
 
 @app.delete("/doc/clear")
@@ -170,7 +203,99 @@ def clear_all_doc():
     return {"ok": True, "msg": "知识库已清空"}
 
 
-# ========== 流式 RAG 问答（多轮对话 + 历史记忆） ==========
+def retrieve(query: str, kb_id: int | None = None):
+    q_vec = embedding.embed_query(query)
+    kwargs = {"query_embeddings": [q_vec], "n_results": 3}
+    if kb_id is not None:
+        kwargs["where"] = {"kb_id": str(kb_id)}
+    return collection.query(**kwargs)
+
+
+@app.post("/chat/ask")
+def chat_ask(req: ChatAskRequest):
+    started = int(time.time() * 1000)
+    history = [m.model_dump() for m in req.history][-MAX_HISTORY:]
+
+    try:
+        retrieved = retrieve(req.query, req.kbId)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"知识库检索失败：{e}")
+
+    docs = (retrieved.get("documents") or [[]])[0]
+    metas = (retrieved.get("metadatas") or [[]])[0]
+    if not docs:
+        answer = "知识库中暂未找到可支撑回答的内容，建议转人工处理。"
+        return {
+            "answer": answer,
+            "grounded": False,
+            "citations": [],
+            "latencyMs": int(time.time() * 1000) - started,
+        }
+
+    context = "\n\n".join(docs)
+    system_prompt = (
+        "你是知识库智能问答助手。只能依据【知识库】内容作答。\n"
+        "如果资料不足以回答问题，必须回答“知识库中暂未找到可支撑回答的内容”，不要猜造。\n"
+        f"【知识库】\n{context}"
+    )
+    messages = (
+        [{"role": "system", "content": system_prompt}]
+        + history
+        + [{"role": "user", "content": req.query}]
+    )
+    try:
+        response = ollama.chat(model=MODEL_NAME, messages=messages, stream=False)
+        answer = response.get("message", {}).get("content", "").strip()
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"回答生成失败：{e}")
+
+    refusal_markers = (
+        "暂未找到",
+        "没有相关",
+        "无法从知识库",
+        "没有足够依据",
+        "无法提供",
+        "无法回答",
+        "不能回答",
+        "无法确定",
+        "无法判断",
+        "不具备回答",
+    )
+    grounded = bool(answer) and not any(marker in answer for marker in refusal_markers)
+    citations = []
+    if grounded:
+        for content, meta in zip(docs, metas):
+            citations.append(
+                {
+                    "docId": int(meta["doc_id"]) if meta and meta.get("doc_id", "").isdigit() else None,
+                    "source": (meta or {}).get("source", ""),
+                    "title": (meta or {}).get("title", ""),
+                    "snippet": content[:220],
+                }
+            )
+    else:
+        citations = []
+        answer = answer or "知识库中暂未找到可支撑回答的内容，建议转人工处理。"
+
+    result = {
+        "answer": answer,
+        "grounded": grounded,
+        "citations": citations,
+        "latencyMs": int(time.time() * 1000) - started,
+    }
+    sid = str(req.sessionId) if req.sessionId is not None else None
+    if sid and sid in session_store:
+        session_store[sid]["messages"].extend(
+            [
+                {"role": "user", "content": req.query},
+                {"role": "assistant", "content": answer},
+            ]
+        )
+        session_store[sid]["updatedAt"] = time.time()
+        save_sessions(session_store)
+    return result
+
+
 @app.get("/chat/stream")
 async def chat_stream(sessionId: str = Query(...), query: str = Query(...)):
     if sessionId not in session_store:
@@ -178,40 +303,28 @@ async def chat_stream(sessionId: str = Query(...), query: str = Query(...)):
 
     sess = session_store[sessionId]
     history = sess["messages"]
-
-    # 是否是首次提问（用来决定是否用问题当标题）
     is_first_question = not any(m.get("role") == "user" for m in history)
-
-    # 记录用户问题
     history.append({"role": "user", "content": query})
-
     if is_first_question:
         title = query.strip().replace("\n", " ")
         sess["title"] = title[:20] + ("…" if len(title) > 20 else "")
     sess["updatedAt"] = time.time()
     save_sessions(session_store)
 
-    # 1. 检索向量库 top3
     context = ""
     try:
-        q_vec = embedding.embed_query(query)
-        retrieve_res = collection.query(query_embeddings=[q_vec], n_results=3)
-        docs = retrieve_res.get("documents", [[]])
-        if docs and docs[0]:
-            context = "\n\n".join(docs[0])
+        retrieved = retrieve(query)
+        docs = (retrieved.get("documents") or [[]])[0]
+        if docs:
+            context = "\n\n".join(docs)
     except Exception as e:
         context = f"（知识库检索失败：{e}）"
 
     system_prompt = (
         "你是知识库智能问答助手，请根据提供的【知识库】内容回答用户问题。\n"
-        "要求：\n"
-        "1. 优先基于知识库内容作答；\n"
-        "2. 若知识库中没有相关内容，请如实说明“知识库中暂未找到相关内容”，不要编造；\n"
-        "3. 结合对话上下文进行多轮回答。\n"
+        "若知识库中没有相关内容，请如实说明“知识库中暂未找到相关内容”，不要编造。\n"
         f"【知识库】\n{context}"
     )
-
-    # 2. 多轮对话：携带最近 N 条历史（含刚刚加入的用户问题），防止上下文溢出
     recent = history[-MAX_HISTORY:]
     messages = [{"role": "system", "content": system_prompt}] + list(recent)
 
@@ -223,13 +336,11 @@ async def chat_stream(sessionId: str = Query(...), query: str = Query(...)):
                 content = chunk.get("message", {}).get("content", "")
                 if content:
                     full_answer += content
-                    # 用 JSON 编码，避免换行/引号破坏 SSE 协议
                     yield f"data: {json.dumps(content, ensure_ascii=False)}\n\n"
         except Exception as e:
             full_answer = f"（回答生成失败：{e}）"
             yield f"data: {json.dumps(full_answer, ensure_ascii=False)}\n\n"
         finally:
-            # 正常结束、出错、客户端中断时都尽量保存已生成内容
             if full_answer:
                 history.append({"role": "assistant", "content": full_answer})
                 sess["updatedAt"] = time.time()
@@ -245,4 +356,5 @@ async def chat_stream(sessionId: str = Query(...), query: str = Query(...)):
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
