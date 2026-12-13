@@ -9,11 +9,18 @@
 USE ai_kb_qa;
 
 /* ---------------------------------------------------------------------------
- * 准备：先造一条测试问答对
+ * 准备：造两条测试问答对
+ *   注意：必须两条！复现一（丢失更新）只用 ...001，
+ *   但复现三（死锁）需要交叉更新 ...001 与 ...002 两行。
+ *   若只建 ...002 不存在，UPDATE 匹配 0 行、不持有行锁，死锁无法复现。
  * --------------------------------------------------------------------------- */
 -- 在任意 Session 执行一次：
 INSERT INTO qa_pair (qa_id, kb_id, question, answer, hit_count)
 VALUES (9000000000000000001, 1, '并发测试问题', '并发测试答案', 0)
+ON DUPLICATE KEY UPDATE hit_count = 0;
+
+INSERT INTO qa_pair (qa_id, kb_id, question, answer, hit_count)
+VALUES (9000000000000000002, 1, '并发测试问题2', '并发测试答案2', 0)
 ON DUPLICATE KEY UPDATE hit_count = 0;
 
 
