@@ -29,7 +29,7 @@ USE ai_kb_qa;
 -- 预期: type=ALL, key=NULL, rows=全表, Extra=Using where; Using filesort
 EXPLAIN SELECT message_id, session_id, role, content, created_at
 FROM chat_message
-WHERE session_id = 1000000000000000001
+WHERE session_id = 7000000000000000001
 ORDER BY created_at DESC
 LIMIT 20;
 
@@ -69,14 +69,14 @@ GROUP BY DATE(created_at);
 -- 讲解: 复合索引 (session_id, created_at DESC) 同时完成过滤和排序。
 EXPLAIN SELECT message_id, session_id, role, content, created_at
 FROM chat_message
-WHERE session_id = 1000000000000000001
+WHERE session_id = 7000000000000000001
 ORDER BY created_at DESC
 LIMIT 20;
 
 -- 【Q1' 覆盖索引版】只取索引内列 -> Extra=Using index（免回表）
 EXPLAIN SELECT message_id, role, created_at
 FROM chat_message
-WHERE session_id = 1000000000000000001
+WHERE session_id = 7000000000000000001
 ORDER BY created_at DESC
 LIMIT 20;
 
@@ -134,6 +134,6 @@ GROUP BY DATE(created_at);
  * ========================================================================== */
 EXPLAIN SELECT message_id, session_id, role, created_at
 FROM chat_message
-WHERE message_id < 1000000000000000001
+WHERE message_id < 6000000000000000001
 ORDER BY message_id DESC
 LIMIT 10;
