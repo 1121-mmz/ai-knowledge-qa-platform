@@ -1,0 +1,92 @@
+# ============================================================================
+# 后端 Spring Boot：Deployment（2 副本，供 HPA 伸缩）+ Service
+# - 通过 Service DNS 访问 MySQL（g06-mysql:3306）
+# - 配置 requests/limits（requests.cpu 是 HPA 计算利用率的前提）
+# - readinessProbe / livenessProbe 用 /api/health
+# - 敏感项 DB_PASSWORD / JWT_SECRET 从 Secret 注入
+# ============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: g06-backend
+  namespace: enterprise-g06
+  labels:
+    app: g06-backend
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: g06-backend
+  template:
+    metadata:
+      labels:
+        app: g06-backend
+    spec:
+      containers:
+        - name: backend
+          image: g06-api:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: g06-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: g06-secret
+                  key: MYSQL_ROOT_PASSWORD
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: g06-secret
+                  key: JWT_SECRET
+            - name: TZ
+              value: Asia/Shanghai
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 40
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 70
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: g06-backend
+  namespace: enterprise-g06
+  labels:
+    app: g06-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: g06-backend
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP

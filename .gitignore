@@ -22,3 +22,8 @@ backend/.env.local
 # Office / QA
 ~$*.docx
 report-source/qa/
+*.bak
+
+# Local tool data
+.workbuddy/
+frontend/dist_verify/

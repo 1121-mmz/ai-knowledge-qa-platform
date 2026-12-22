@@ -1,0 +1,8 @@
+# G06 专属命名空间
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: enterprise-g06
+  labels:
+    app: ai-kb-qa
+    group: g06

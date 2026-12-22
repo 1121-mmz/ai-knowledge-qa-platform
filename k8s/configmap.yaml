@@ -1,0 +1,19 @@
+# 非敏感配置：数据库地址、RAG 地址、JWT 过期时间等
+# 敏感项（DB 密码、JWT_SECRET）放 Secret，仓库只提交 secret.example.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: g06-config
+  namespace: enterprise-g06
+data:
+  # 后端通过 Service DNS 访问 MySQL（同命名空间内用服务名即可）
+  DB_URL: "jdbc:mysql://g06-mysql:3306/ai_kb_qa?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
+  DB_USER: "root"
+  DB_POOL_SIZE: "10"
+  SERVER_PORT: "8080"
+  JWT_EXPIRE_MINUTES: "120"
+  RAG_BASE_URL: "http://g06-rag-service:8000"
+  RAG_ENABLED: "true"
+  FILE_STORAGE_DIR: "/app/storage/uploads"
+  # 前端 nginx 反代后端地址（K8s 内用 Service DNS）
+  BACKEND_UPSTREAM: "http://g06-backend:8080"

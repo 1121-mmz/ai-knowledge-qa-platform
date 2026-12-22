@@ -1,0 +1,27 @@
+# ============================================================================
+# HTTP Ingress：把 g06.course.local 的流量路由到前端 Service
+# 本机需在 hosts 文件加：127.0.0.1  g06.course.local
+# 需集群已安装 Ingress Controller（minikube: minikube addons enable ingress）
+# ============================================================================
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: g06-ingress
+  namespace: enterprise-g06
+  labels:
+    app: g06-frontend
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: g06.course.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: g06-frontend
+                port:
+                  number: 80

@@ -1,0 +1,31 @@
+# ============================================================================
+# Backend HPA：minReplicas 2 / maxReplicas 4 / 目标 CPU 60%
+# 前提：metrics-server 已启用，且 backend 容器配置了 resources.requests.cpu
+#       （利用率 = 实际用量 / requests，没有 requests 就无法计算 → HPA 失效）
+# 压测：kubectl run -it --rm loadgen --image=busybox --restart=Never -n enterprise-g06 -- \
+#       wget -q -O- http://g06-backend:8080/api/health
+# ============================================================================
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: g06-backend-hpa
+  namespace: enterprise-g06
+  labels:
+    app: g06-backend
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: g06-backend
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300

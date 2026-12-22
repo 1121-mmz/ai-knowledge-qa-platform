@@ -1,0 +1,39 @@
+# ============================================================================
+# 存储：PV + PVC（MySQL 数据持久化）
+# 教学简化方案：用 hostPath 做 PV，单机 minikube/kind 可直接 dry-run。
+# 生产环境应替换为 NFS / Ceph / 云盘 StorageClass，此处仅满足课程验收。
+# 访问模式 RWO（ReadWriteOnce）：单节点读写，MySQL 单副本够用。
+# ============================================================================
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: g06-mysql-pv
+  labels:
+    app: g06-mysql
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /data/g06/mysql
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: g06-mysql-pvc
+  namespace: enterprise-g06
+  labels:
+    app: g06-mysql
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: manual
+  resources:
+    requests:
+      storage: 5Gi
+  # 精确绑定到上面的 PV，避免被其他 StorageClass 动态供给干扰
+  volumeName: g06-mysql-pv

@@ -1,0 +1,88 @@
+# ============================================================================
+# MySQL 8.0：Deployment（1 副本 + RWO PVC + Recreate 策略）+ Service
+# 教学简化方案：单副本 + Recreate，避免 RWO 卷被多 Pod 同时挂载。
+# 通过 Secret 注入 root 密码，仓库不含真实密码。
+# ============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: g06-mysql
+  namespace: enterprise-g06
+  labels:
+    app: g06-mysql
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: g06-mysql
+  template:
+    metadata:
+      labels:
+        app: g06-mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: mysql
+              containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: g06-secret
+                  key: MYSQL_ROOT_PASSWORD
+            - name: TZ
+              value: Asia/Shanghai
+          command:
+            - --character-set-server=utf8mb4
+            - --collation-server=utf8mb4_0900_ai_ci
+            - --default-time-zone=+08:00
+          volumeMounts:
+            - name: mysql-data
+              mountPath: /var/lib/mysql
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -uroot -p$MYSQL_ROOT_PASSWORD --silent"]
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -uroot -p$MYSQL_ROOT_PASSWORD --silent"]
+            initialDelaySeconds: 45
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 5
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+      volumes:
+        - name: mysql-data
+          persistentVolumeClaim:
+            claimName: g06-mysql-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: g06-mysql
+  namespace: enterprise-g06
+  labels:
+    app: g06-mysql
+spec:
+  type: ClusterIP
+  selector:
+    app: g06-mysql
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+      protocol: TCP

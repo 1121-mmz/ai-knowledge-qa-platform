@@ -1,0 +1,58 @@
+# ============================================================================
+# 前端 nginx 配置（K8s 专用）
+# 镜像内的 nginx.conf 写死了 backend:8080（Compose 服务名），
+# K8s 里后端 Service 叫 g06-backend，这里用 ConfigMap 覆盖 default.conf，
+# 保证 /api 反向代理与 SSE 流式在集群内可用。
+# ============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: g06-nginx-conf
+  namespace: enterprise-g06
+  labels:
+    app: g06-frontend
+data:
+  default.conf: |
+    server {
+        listen       80;
+        server_name  _;
+        root         /usr/share/nginx/html;
+        index        index.html;
+
+        client_max_body_size 25m;
+
+        gzip on;
+        gzip_types text/plain text/css application/json application/javascript application/xml;
+
+        # Vue Router history 模式：找不到静态文件时回退到 index.html
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+
+        # 后端接口反向代理（K8s Service DNS + SSE 关闭缓冲）
+        location /api/ {
+            proxy_pass         http://g06-backend:8080;
+            proxy_http_version 1.1;
+            proxy_set_header   Host              $host;
+            proxy_set_header   X-Real-IP         $remote_addr;
+            proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+            proxy_set_header   X-Forwarded-Proto $scheme;
+            proxy_buffering off;
+            proxy_cache     off;
+            proxy_read_timeout 300s;
+            chunked_transfer_encoding on;
+        }
+
+        location /doc.html {
+            proxy_pass       http://g06-backend:8080;
+            proxy_set_header Host $host;
+        }
+        location /webjars/ {
+            proxy_pass       http://g06-backend:8080;
+            proxy_set_header Host $host;
+        }
+        location /v3/api-docs {
+            proxy_pass       http://g06-backend:8080;
+            proxy_set_header Host $host;
+        }
+    }
