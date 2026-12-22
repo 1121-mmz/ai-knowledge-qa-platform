@@ -18,8 +18,11 @@
 ├─ scripts/          一键验收和 RAG 环境脚本
 ├─ postman/          后端接口测试集合
 ├─ report-source/    课程报告生成脚本与图片
-└─ ppt-sources/      答辩 PPT 的源材料
+├─ ppt-sources/      答辩 PPT 的源材料
+└─ docker/           Docker 编排配套文件（nginx 配置、初始化与模型拉取脚本）
 ```
+
+根目录的 `compose.yaml` 与各服务下的 `Dockerfile` 构成一键容器化部署方案。
 
 根目录同时包含最终答辩 PPT、AI 项目课程报告，以及 Java Web、Docker 课程报告。
 
@@ -100,6 +103,18 @@ RAG 服务提供以下接口：
 | 普通用户 | `user_demo` | `User@123` |
 
 以上仅为课程演示账号，不用于生产环境。
+
+## Docker 一键启动（推荐）
+
+无需本机安装 JDK、Node、MySQL、Ollama，一条命令拉起全部服务：
+
+```bash
+cp .env.example .env          # 按需修改密码与端口
+docker compose up -d --build  # 首次会拉取模型，约 2.5GB，请耐心等待
+```
+
+启动后访问 <http://localhost:5173>，后端接口 <http://localhost:8080/api/health>。
+查看状态：`docker compose ps`（全部 healthy 即就绪）。完整说明见 `docs/Docker部署说明.md`。
 
 ## 一键验收
 

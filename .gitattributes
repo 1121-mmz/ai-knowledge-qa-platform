@@ -1,0 +1,8 @@
+# 确保容器相关文件在仓库中始终以 LF 存储，
+# 避免 Windows 上 core.autocrlf=true 把脚本转成 CRLF，
+# 导致 Linux 容器内执行 .sh 时报 "\r: command not found"。
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+*.conf      text eol=lf
+*.yaml      text eol=lf
+*.yml       text eol=lf
