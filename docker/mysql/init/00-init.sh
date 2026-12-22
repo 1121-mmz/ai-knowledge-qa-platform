@@ -10,16 +10,20 @@ set -e
 
 echo ">>> 初始化数据库 ai_kb_qa ..."
 
-mysql -uroot -p"$MYSQL_ROOT_PASSWORD" < /docker-entrypoint-initdb.d/sql/01_schema.sql
+# 显式指定 utf8mb4 客户端字符集：这些 SQL 脚本内部没有 SET NAMES，
+# 默认客户端字符集（latin1）会导致中文表注释与种子数据（如角色名）乱码。
+MYSQL_CMD="mysql -uroot -p${MYSQL_ROOT_PASSWORD} --default-character-set=utf8mb4"
+
+$MYSQL_CMD < /docker-entrypoint-initdb.d/sql/01_schema.sql
 echo "    [1/4] 建表完成（15 表）"
 
-mysql -uroot -p"$MYSQL_ROOT_PASSWORD" < /docker-entrypoint-initdb.d/sql/02_indexes.sql
+$MYSQL_CMD < /docker-entrypoint-initdb.d/sql/02_indexes.sql
 echo "    [2/4] 索引创建完成"
 
-mysql -uroot -p"$MYSQL_ROOT_PASSWORD" < /docker-entrypoint-initdb.d/sql/06_backend_workflow_patch.sql
+$MYSQL_CMD < /docker-entrypoint-initdb.d/sql/06_backend_workflow_patch.sql
 echo "    [3/4] 后端文档状态补丁完成"
 
-mysql -uroot -p"$MYSQL_ROOT_PASSWORD" < /docker-entrypoint-initdb.d/sql/07_backend_seed.sql
+$MYSQL_CMD < /docker-entrypoint-initdb.d/sql/07_backend_seed.sql
 echo "    [4/4] 演示种子数据完成"
 
 echo ">>> 数据库初始化完成"

@@ -31,6 +31,13 @@ MAX_HISTORY = 20
 os.makedirs(CHROMA_PATH, exist_ok=True)
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
+# 容器化时 compose 会把宿主机文件绑定挂载到 /app/sessions.json。
+# 若该路径被 Docker 意外创建为目录（宿主文件缺失时会发生），
+# 直接 open() 会抛 IsADirectoryError，这里降级为使用目录内文件，避免会话写入失败。
+if os.path.isdir(SESSION_FILE):
+    SESSION_FILE = os.path.join(SESSION_FILE, "sessions.json")
+    print(f"[warn] sessions.json 挂载为目录，已降级使用 {SESSION_FILE}")
+
 embedding = OllamaEmbeddings(model=EMBED_MODEL)
 chroma_client = chromadb.PersistentClient(path=CHROMA_PATH)
 collection = chroma_client.get_or_create_collection(name="knowledge_base")
@@ -70,6 +77,16 @@ class ChatAskRequest(BaseModel):
 
 @app.get("/health")
 def health():
+    """健康检查。
+
+    真实探测 Ollama 是否可用：容器编排依赖该端点决定 backend 何时启动，
+    若只返回静态 ok，backend 会在 Ollama 未就绪时提前启动，导致上传/问答才暴露失败。
+    Ollama 不可用时返回 503；调用方（后端 RagClient.health、验收脚本）均按状态码判断。
+    """
+    try:
+        ollama.list()
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=f"Ollama 不可用：{e}")
     return {"status": "ok", "model": MODEL_NAME, "embedding": EMBED_MODEL}
 
 
