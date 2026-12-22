@@ -53,7 +53,9 @@ services:
     container_name: kbqa-ollama
     restart: unless-stopped
     ports:
-      - "${OLLAMA_HOST_PORT:-11434}:11434"
+      # 默认映射到 11435，避免与宿主机已安装的 Ollama（占用 11434）冲突。
+      # 容器内端口固定 11434，服务间通过 ollama:11434 通信不受影响。
+      - "${OLLAMA_HOST_PORT:-11435}:11434"
     volumes:
       - ollama_data:/root/.ollama
     healthcheck:
