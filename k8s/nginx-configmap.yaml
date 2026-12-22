@@ -13,6 +13,8 @@ metadata:
     app: g06-frontend
 data:
   default.conf: |
+    # K8s DNS：让 nginx 运行时解析 Service 名，避免启动时 backend 未就绪导致 emerg 退出
+    resolver kube-dns.kube-system.svc.cluster.local valid=10s ipv6=off;
     server {
         listen       80;
         server_name  _;
@@ -30,8 +32,10 @@ data:
         }
 
         # 后端接口反向代理（K8s Service DNS + SSE 关闭缓冲）
+        # 用变量 + resolver 延迟解析，避免 nginx 启动时 backend 未就绪而 emerg 退出
         location /api/ {
-            proxy_pass         http://g06-backend:8080;
+            set $backend_upstream "g06-backend:8080";
+            proxy_pass         http://$backend_upstream;
             proxy_http_version 1.1;
             proxy_set_header   Host              $host;
             proxy_set_header   X-Real-IP         $remote_addr;
