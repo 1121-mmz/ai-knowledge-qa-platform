@@ -445,7 +445,7 @@ onMounted(loadInitial)
           </div>
           <div class="composer__meta">
             <span>回答仅基于当前知识库中已发布的内容</span>
-            <span class="mono">Top-3 retrieval</span>
+            <span class="mono">前三名检索</span>
           </div>
         </form>
       </section>

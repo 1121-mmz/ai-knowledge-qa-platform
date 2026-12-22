@@ -71,7 +71,7 @@ const metricCards = computed(() => {
       {
         label: '回答命中率',
         value: formatPercent(stats.value.hitRate),
-        hint: '按今日 ASK / REFUSAL 统计',
+        hint: '按今日提问与拒答统计',
         icon: Sparkles,
         tone: 'sage'
       }
@@ -146,7 +146,7 @@ onMounted(loadDashboard)
 <template>
   <div class="dashboard-page">
     <PageHeader
-      eyebrow="Knowledge workspace"
+      eyebrow="知识工作区"
       :title="`${greeting}，${auth.displayName}`"
       description="从已发布文档开始检索，查看审核进度与团队知识库运行情况。"
     >

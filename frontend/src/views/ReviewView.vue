@@ -116,7 +116,7 @@ onMounted(() => loadPending())
 <template>
   <div class="review-page">
     <PageHeader
-      eyebrow="Publishing control"
+      eyebrow="发布管控"
       title="审核中心"
       description="检查解析结果与分块质量。审核通过后，文档才会进入 RAG 向量索引。"
     >
@@ -181,7 +181,7 @@ onMounted(() => loadPending())
         <template v-else-if="detail">
           <header class="review-detail__head">
             <div>
-              <span class="eyebrow">Pending review</span>
+              <span class="eyebrow">待审核文档</span>
               <h2>{{ detail.title }}</h2>
               <p>{{ selectedDocument?.kbName }} · {{ chunks.length }} 个分块 · #{{ detail.docId }}</p>
             </div>

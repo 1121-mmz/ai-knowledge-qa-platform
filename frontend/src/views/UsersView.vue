@@ -73,7 +73,7 @@ onMounted(loadUsers)
 <template>
   <div class="users-page">
     <PageHeader
-      eyebrow="Access control"
+      eyebrow="访问控制"
       title="用户管理"
       description="查看账号角色与启停状态。角色变更接口已预留，答辩演示以登录和越权拦截为主。"
     >

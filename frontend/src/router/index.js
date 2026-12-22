@@ -51,7 +51,9 @@ const routes = [
   },
   {
     path: '/:pathMatch(.*)*',
-    redirect: '/'
+    name: 'not-found',
+    component: () => import('../views/NotFound.vue'),
+    meta: { public: true, title: '页面不存在' }
   }
 ]
 

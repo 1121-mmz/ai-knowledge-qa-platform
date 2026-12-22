@@ -108,7 +108,7 @@ onMounted(loadStats)
 <template>
   <div class="stats-page">
     <PageHeader
-      eyebrow="Knowledge operations"
+      eyebrow="知识运营"
       title="运营统计"
       description="查看问答命中、拒答与文档发布状态。指标来自 MySQL 聚合查询和操作日志。"
     >
@@ -148,7 +148,7 @@ onMounted(loadStats)
               <h2>最近 7 天提问趋势</h2>
               <p>实线为提问量，暖色标记当次拒答</p>
             </div>
-            <span class="mono muted">ASK / REFUSAL</span>
+            <span class="mono muted">提问 / 拒答</span>
           </div>
 
           <div v-if="daily.length" class="bar-chart">

@@ -14,6 +14,7 @@ import {
   Sparkles
 } from '@lucide/vue'
 import { useAuthStore } from '../stores/auth'
+import { roleLabel } from '../stores/app'
 import { pushToast } from '../composables/useToast'
 
 const route = useRoute()
@@ -86,7 +87,7 @@ async function submit() {
         </span>
         <span>
           <strong>AI 知识库</strong>
-          <small>KNOWLEDGE WORKSPACE</small>
+          <small>知识工作区</small>
         </span>
       </div>
 
@@ -106,7 +107,7 @@ async function submit() {
         <div class="retrieval-scene__query">
           <FileSearch :size="18" aria-hidden="true" />
           <span>如何保证回答有依据？</span>
-          <span class="mono">Top-3</span>
+          <span class="mono">前三</span>
         </div>
         <div class="retrieval-scene__flow" aria-hidden="true">
           <span>已发布文档</span>
@@ -132,7 +133,7 @@ async function submit() {
       <div class="login-facts" aria-label="平台特征">
         <div><strong>3</strong><span>类角色权限</span></div>
         <div><strong>15</strong><span>张业务表</span></div>
-        <div><strong>Top-3</strong><span>分块引用</span></div>
+        <div><strong>前三</strong><span>分块引用</span></div>
         <div><strong>100%</strong><span>拒答可追溯</span></div>
       </div>
     </div>
@@ -143,7 +144,7 @@ async function submit() {
           <span class="login-story__mark" aria-hidden="true"><BookOpen :size="20" /></span>
           <span>
             <strong>AI 知识库</strong>
-            <small>KNOWLEDGE WORKSPACE</small>
+            <small>知识工作区</small>
           </span>
         </div>
         <div class="login-panel__meta">
@@ -266,7 +267,7 @@ async function submit() {
               <strong>{{ account.label }}</strong>
               <small>{{ account.username }}</small>
             </span>
-            <span class="mono demo-account__role">{{ account.role }}</span>
+            <span class="mono demo-account__role">{{ roleLabel(account.role) }}</span>
           </button>
         </div>
       </div>

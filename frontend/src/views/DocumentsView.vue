@@ -144,7 +144,7 @@ onMounted(async () => {
 <template>
   <div class="documents-page">
     <PageHeader
-      eyebrow="Knowledge library"
+      eyebrow="知识库"
       title="文档库"
       description="浏览、筛选并检查知识库文档。只有已发布内容会进入 RAG 问答。"
     >
@@ -295,7 +295,7 @@ onMounted(async () => {
       <div class="document-dialog__shell">
         <header class="document-dialog__head">
           <div>
-            <span class="eyebrow">Document detail</span>
+            <span class="eyebrow">文档详情</span>
             <h2>{{ detail?.title }}</h2>
             <p>{{ detail?.kbName }} · {{ formatDate(detail?.updatedAt || detail?.createdAt) }}</p>
           </div>

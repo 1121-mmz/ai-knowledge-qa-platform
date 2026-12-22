@@ -134,7 +134,7 @@ onMounted(loadMeta)
 <template>
   <div class="upload-page">
     <PageHeader
-      eyebrow="Document intake"
+      eyebrow="文档入库"
       title="上传文档"
       description="文档会先解析并分块，再进入待审核状态。审核通过后才会写入 RAG 向量库。"
     >
@@ -168,7 +168,7 @@ onMounted(loadMeta)
             <h2>选择知识文件</h2>
             <p>支持 PDF、TXT、Markdown，单个文件不超过 20MB</p>
           </div>
-          <span class="mono muted">Step 01</span>
+          <span class="mono muted">步骤 01</span>
         </div>
 
         <input ref="fileInput" type="file" :accept="accepted" hidden @change="onFileChange" />
@@ -268,7 +268,7 @@ onMounted(loadMeta)
 
       <aside class="upload-aside">
         <section class="surface upload-guide">
-          <span class="eyebrow">Processing</span>
+          <span class="eyebrow">处理流程</span>
           <h2>上传后会发生什么</h2>
           <ol>
             <li><span>01</span><div><strong>文本解析</strong><p>提取 PDF、TXT 或 Markdown 正文。</p></div></li>

@@ -110,7 +110,7 @@ onMounted(() => {
           </span>
           <span class="brand-mark__copy">
             <strong>AI 知识库</strong>
-            <small>knowledge workspace</small>
+            <small>知识工作区</small>
           </span>
         </RouterLink>
         <button
