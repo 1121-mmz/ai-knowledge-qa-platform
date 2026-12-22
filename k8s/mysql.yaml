@@ -37,7 +37,7 @@ spec:
                   key: MYSQL_ROOT_PASSWORD
             - name: TZ
               value: Asia/Shanghai
-          command:
+          args:
             - --character-set-server=utf8mb4
             - --collation-server=utf8mb4_0900_ai_ci
             - --default-time-zone=+08:00
@@ -46,18 +46,18 @@ spec:
               mountPath: /var/lib/mysql
           readinessProbe:
             exec:
-              command: ["sh", "-c", "mysqladmin ping -uroot -p$MYSQL_ROOT_PASSWORD --silent"]
-            initialDelaySeconds: 20
+              command: ["sh", "-c", "mysqladmin ping -h127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD --silent 2>/dev/null"]
+            initialDelaySeconds: 30
             periodSeconds: 10
-            timeoutSeconds: 5
+            timeoutSeconds: 10
             failureThreshold: 12
           livenessProbe:
             exec:
-              command: ["sh", "-c", "mysqladmin ping -uroot -p$MYSQL_ROOT_PASSWORD --silent"]
-            initialDelaySeconds: 45
-            periodSeconds: 15
-            timeoutSeconds: 5
-            failureThreshold: 5
+              command: ["sh", "-c", "mysqladmin ping -h127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD --silent 2>/dev/null"]
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            timeoutSeconds: 10
+            failureThreshold: 10
           resources:
             requests:
               cpu: 200m
