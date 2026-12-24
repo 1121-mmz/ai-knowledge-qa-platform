@@ -17,8 +17,6 @@
 ├─ docs/             接口、测试、数据库说明、验收与分工材料
 ├─ scripts/          一键验收和 RAG 环境脚本
 ├─ postman/          后端接口测试集合
-├─ report-source/    课程报告生成脚本与图片
-├─ ppt-sources/      答辩 PPT 的源材料
 └─ docker/           Docker 编排配套文件（nginx 配置、初始化与模型拉取脚本）
 ```
 
