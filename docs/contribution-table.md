@@ -2,8 +2,8 @@
 
 | 成员 | 学号 | 角色 | 负责模块 | 关键文件 | Git 提交数 |
 |---|---|---|---|---|---:|
-| 王瀚 | 2300180301 | 甲：Java 后端 | Spring Boot 业务、JWT 权限、文档状态机、RAG 对接、统计 | `backend/`、`rag-service/main.py` | 待统计 |
-| 张萌萌 | 2400770254 | 乙：数据库设计与调优；项目经理 | 15 表 schema、索引、EXPLAIN、事务、并发 | `sql/01~05`、`docs/` | 待统计 |
-| 谭朝源 | 2400770248 | 丙：数据库数据与运维 | 百万数据、存储过程与触发器、binlog、主从复制 | `sql/03~05`、`DataGenerator.java` | 待统计 |
+| 王瀚 | 2300180301 | 甲：JavaWeb・Spring Boot・JWT 权限；协同 MVVM 前端・Docker 部署 | `backend/`、`rag-service/main.py` | 待统计 |
+| 张萌萌 | 2400770254 | 乙：项目经理・数据生成・存储过程；协同 MVVM・JavaWeb・Docker 编排 | `sql/01~05`、`docs/` | 待统计 |
+| 谭朝源 | 2400770248 | 丙：15 表设计・索引事务调优；协同 JavaWeb・MVVM・Docker | `sql/03~05`、`DataGenerator.java` | 待统计 |
 
 专业班级：软工2402。
