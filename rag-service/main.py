@@ -27,6 +27,7 @@ UPLOAD_DIR = "./upload"
 MODEL_NAME = "qwen:4b"
 EMBED_MODEL = "nomic-embed-text"
 MAX_HISTORY = 20
+RETRIEVE_DISTANCE_THRESHOLD = 0.65
 
 os.makedirs(CHROMA_PATH, exist_ok=True)
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -240,7 +241,10 @@ def chat_ask(req: ChatAskRequest):
 
     docs = (retrieved.get("documents") or [[]])[0]
     metas = (retrieved.get("metadatas") or [[]])[0]
-    if not docs:
+    distances = (retrieved.get("distances") or [[]])[0]
+    # 相似度门槛：检索到的最相近分块距离过大说明无依据，直接拒答转人工，
+    # 不依赖模型措辞，避免幻觉答案和无关引用。
+    if not docs or (distances and min(distances) > RETRIEVE_DISTANCE_THRESHOLD):
         answer = "知识库中暂未找到可支撑回答的内容，建议转人工处理。"
         return {
             "answer": answer,
@@ -277,6 +281,21 @@ def chat_ask(req: ChatAskRequest):
         "无法确定",
         "无法判断",
         "不具备回答",
+        "超出我的能力范围",
+        "超出能力范围",
+        "超出了我的能力",
+        "能力范围",
+        "没有找到",
+        "未找到",
+        "资料不足",
+        "信息不足",
+        "无法根据",
+        "不能根据",
+        "不在我的知识",
+        "不在知识库",
+        "无法给出",
+        "不能给出",
+        "建议转人工",
     )
     grounded = bool(answer) and not any(marker in answer for marker in refusal_markers)
     citations = []

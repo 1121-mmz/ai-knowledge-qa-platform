@@ -17,8 +17,6 @@
 ├─ docs/             接口、测试、数据库说明、验收与分工材料
 ├─ scripts/          一键验收和 RAG 环境脚本
 ├─ postman/          后端接口测试集合
-├─ report-source/    课程报告生成脚本与图片
-├─ ppt-sources/      答辩 PPT 的源材料
 └─ docker/           Docker 编排配套文件（nginx 配置、初始化与模型拉取脚本）
 ```
 
@@ -141,13 +139,3 @@ docker compose up -d --build  # 首次会拉取模型，约 2.5GB，请耐心等
 - 真实 RAG 返回 `grounded=true` 与引用。
 - 无依据问题返回拒答并生成转人工记录。
 - 前端构建成功，1440、1024、768、390、320 宽度无页面级横向溢出。
-
-详细验收记录见 `docs/evidence/全链路实测记录.md` 与 `docs/JavaWeb验收对照表.md`。
-
-## 交付材料
-
-- `AI智能知识库问答平台-答辩PPT.pptx`
-- `AI智能知识库问答平台-课程设计报告.docx`
-- `AI智能知识库问答平台-课程设计报告.pdf`
-- `Java Web后端开发技术-课程设计报告.docx`
-- `Docker云容器与管理技术-课程设计报告.docx`

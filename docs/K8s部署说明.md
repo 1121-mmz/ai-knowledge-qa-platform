@@ -49,10 +49,8 @@ minikube addons enable metrics-server
 kubectl apply --dry-run=client -f k8s/
 ```
 
-> 说明：当前开发环境未安装 kubectl / minikube，无法生成真实的 `get pods`、
-> `describe`、`SHOW REPLICA STATUS` 等运行证据。本仓库的 YAML 已通过 YAML 解析器
-> 语法校验；真实集群证据须在装有 minikube/kind 的机器上按第 4、5 节采集，
-> **不得伪造命令输出**。
+> 说明：已在 Ubuntu 24.04 + minikube K8s v1.37.0（`--cpus=4 --memory=2800`）虚拟机真实部署并采集运行证据，见 `evidence/03-k8s-deploy/`。
+> `kubectl apply --dry-run=client -f k8s/` 14 项通过，三服务 Pod Ready、Endpoints 非空、PVC Bound、Ingress 经 Host 访问 200。**所有命令输出均真实采集，不得伪造。**
 
 ## 4. 部署顺序
 
