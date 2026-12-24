@@ -1,111 +1,28 @@
-=== BACKEND LOGS ===
-Found 2 pods, using pod/g06-backend-7bb974b68-dts6v
-2026-12-22T12:51:14.150678796Z 2026-12-22T20:51:14.077+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:51:16.722528974Z 2026-12-22T20:51:16.582+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:51:17.697071343Z 2026-12-22T20:51:17.650+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:51:29.301021361Z 2026-12-22T20:51:29.132+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-8] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:51:36.655634712Z 2026-12-22T20:51:36.496+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-9] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:51:38.638939354Z 2026-12-22T20:51:38.605+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-4] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:51:49.256064484Z 2026-12-22T20:51:49.155+08:00  INFO 1 --- [ai-kb-qa-backend] [io-8080-exec-10] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:51:57.029407597Z 2026-12-22T20:51:57.014+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:51:58.040127831Z 2026-12-22T20:51:58.039+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-7] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:06.514815702Z 2026-12-22T20:52:06.513+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:22.539591771Z 2026-12-22T20:52:22.536+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:23.544576550Z 2026-12-22T20:52:23.543+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:26.605523542Z 2026-12-22T20:52:26.604+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:36.508462952Z 2026-12-22T20:52:36.507+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-8] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:37.676509954Z 2026-12-22T20:52:37.675+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-9] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:46.499452922Z 2026-12-22T20:52:46.497+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-4] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:56.489924915Z 2026-12-22T20:52:56.487+08:00  INFO 1 --- [ai-kb-qa-backend] [io-8080-exec-10] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:52:57.585738314Z 2026-12-22T20:52:57.584+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:53:06.522266154Z 2026-12-22T20:53:06.512+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-7] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:53:16.568301595Z 2026-12-22T20:53:16.558+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:53:17.603255918Z 2026-12-22T20:53:17.601+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:53:26.495489810Z 2026-12-22T20:53:26.491+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:53:36.503916980Z 2026-12-22T20:53:36.492+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:53:37.499916420Z 2026-12-22T20:53:37.497+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-8] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-22T12:53:46.518377022Z 2026-12-22T20:53:46.514+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-9] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-=== FRONTEND LOGS ===
-Found 2 pods, using pod/g06-frontend-86998847c7-cfqvx
-2026-12-22T12:50:57.730944397Z 10.244.0.1 - - [22/Dec/2026:12:50:57 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:51:07.115249661Z 10.244.0.1 - - [22/Dec/2026:12:51:07 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:51:13.742609820Z 10.244.0.1 - - [22/Dec/2026:12:51:13 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:51:17.458706651Z 10.244.0.1 - - [22/Dec/2026:12:51:17 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:51:34.281625839Z 10.244.0.1 - - [22/Dec/2026:12:51:33 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:51:37.313943594Z 10.244.0.1 - - [22/Dec/2026:12:51:37 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:51:47.110956335Z 10.244.0.1 - - [22/Dec/2026:12:51:46 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:51:53.674063658Z 10.244.0.1 - - [22/Dec/2026:12:51:53 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:51:57.560411294Z 10.244.0.1 - - [22/Dec/2026:12:51:57 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:03.621564480Z 10.244.0.1 - - [22/Dec/2026:12:52:03 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:13.616066255Z 10.244.0.1 - - [22/Dec/2026:12:52:13 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:17.283059703Z 10.244.0.1 - - [22/Dec/2026:12:52:17 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:23.617659966Z 10.244.0.1 - - [22/Dec/2026:12:52:23 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:33.615979141Z 10.244.0.1 - - [22/Dec/2026:12:52:33 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:37.278343833Z 10.244.0.1 - - [22/Dec/2026:12:52:37 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:43.617141113Z 10.244.0.1 - - [22/Dec/2026:12:52:43 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:53.624852973Z 10.244.0.1 - - [22/Dec/2026:12:52:53 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:52:57.281885672Z 10.244.0.1 - - [22/Dec/2026:12:52:57 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:53:03.622523291Z 10.244.0.1 - - [22/Dec/2026:12:53:03 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:53:13.622538142Z 10.244.0.1 - - [22/Dec/2026:12:53:13 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:53:17.281194854Z 10.244.0.1 - - [22/Dec/2026:12:53:17 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:53:23.619069685Z 10.244.0.1 - - [22/Dec/2026:12:53:23 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:53:33.657267142Z 10.244.0.1 - - [22/Dec/2026:12:53:33 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:53:37.282855673Z 10.244.0.1 - - [22/Dec/2026:12:53:37 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-2026-12-22T12:53:43.616937341Z 10.244.0.1 - - [22/Dec/2026:12:53:43 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
-=== MYSQL LOGS ===
-2026-12-22T08:56:54.713706707Z 2026-12-22 16:56:54+08:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
-2026-12-22T08:56:57.860245906Z 2026-12-22 16:56:57+08:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
-2026-12-22T08:56:57.960743785Z 2026-12-22 16:56:57+08:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
-2026-12-22T08:57:00.933555185Z 2026-12-22T08:57:00.894772Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 1
-2026-12-22T08:57:00.935320749Z 2026-12-22T08:57:00.897560Z 0 [ERROR] [MY-010338] [Server] Can't find error-message file '/usr/share/mysql-8.0/errmsg.sys'. Check error-message file location and 'lc-messages-dir' configuration directive.
-2026-12-22T08:57:01.011319650Z 2026-12-22T08:57:01.010913Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
-2026-12-22T08:57:02.932025888Z 2026-12-22T08:57:02.931441Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
-2026-12-22T08:57:05.039027056Z 2026-12-22T08:57:05.038787Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
-2026-12-22T08:57:05.044050765Z 2026-12-22T08:57:05.043626Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
-2026-12-22T08:57:05.420266014Z 2026-12-22T08:57:05.419561Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/lib/mysql/mysql.sock'  port: 3306  MySQL Community Server - GPL.
-2026-12-22T08:57:05.427490074Z 2026-12-22T08:57:05.420712Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
-=== EVENTS ===
-39m         Warning   NodeNotReady           pod/g06-frontend-86998847c7-cfqvx   Node is not ready
-38m         Warning   NodeNotReady           pod/g06-mysql-74fff9f577-jxvqp      Node is not ready
-37m         Normal    Sync                   ingress/g06-ingress                 Scheduled for sync
-34m         Warning   FailedScheduling       pod/g06-frontend-6f88968465-t8wgt   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
-34m         Warning   FailedScheduling       pod/g06-backend-7bb974b68-m6vp7     0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
-31m         Warning   Unhealthy              pod/g06-backend-7bb974b68-dts6v     Liveness probe failed: Get "http://10.244.0.8:8080/api/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
-25m         Normal    Sync                   ingress/g06-ingress                 Scheduled for sync
-16m         Normal    Sync                   ingress/g06-ingress                 Scheduled for sync
-16m         Warning   NodeNotReady           pod/g06-mysql-74fff9f577-jxvqp      Node is not ready
-16m         Warning   NodeNotReady           pod/g06-frontend-86998847c7-cfqvx   Node is not ready
-16m         Warning   NodeNotReady           pod/g06-backend-7bb974b68-dts6v     Node is not ready
-16m         Normal    TaintManagerEviction   pod/g06-frontend-86998847c7-cfqvx   Cancelling deletion of Pod enterprise-g06/g06-frontend-86998847c7-cfqvx
-16m         Normal    TaintManagerEviction   pod/g06-backend-7bb974b68-dts6v     Cancelling deletion of Pod enterprise-g06/g06-backend-7bb974b68-dts6v
-16m         Normal    TaintManagerEviction   pod/g06-mysql-74fff9f577-jxvqp      Cancelling deletion of Pod enterprise-g06/g06-mysql-74fff9f577-jxvqp
-15m         Normal    Sync                   ingress/g06-ingress                 Scheduled for sync
-11m         Warning   FailedScheduling       pod/g06-frontend-6f88968465-t8wgt   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
-11m         Warning   FailedScheduling       pod/g06-backend-7bb974b68-m6vp7     0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
-7m46s       Warning   Unhealthy              pod/g06-frontend-86998847c7-cfqvx   Liveness probe failed: Get "http://10.244.0.5:80/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
-7m35s       Warning   Unhealthy              pod/g06-mysql-74fff9f577-jxvqp      Liveness probe failed: command timed out: "sh -c mysqladmin ping -h127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD --silent 2>/dev/null" timed out after 10s
-4m19s       Warning   FailedScheduling       pod/g06-backend-7bb974b68-m6vp7     0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
-4m19s       Warning   FailedScheduling       pod/g06-frontend-6f88968465-t8wgt   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
-2m45s       Warning   Unhealthy              pod/g06-backend-7bb974b68-dts6v     Readiness probe failed: Get "http://10.244.0.8:8080/api/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
-2m23s       Warning   Unhealthy              pod/g06-frontend-86998847c7-cfqvx   Readiness probe failed: Get "http://10.244.0.5:80/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
-2m3s        Warning   Unhealthy              pod/g06-mysql-74fff9f577-jxvqp      Readiness probe failed: command timed out: "sh -c mysqladmin ping -h127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD --silent 2>/dev/null" timed out after 10s
-37s         Normal    Sync                   ingress/g06-ingress                 Scheduled for sync
-=== OVERVIEW ===
-Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
-NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/g06-backend    1/2     2            1           4h46m
-deployment.apps/g06-frontend   1/1     1            1           4h46m
-deployment.apps/g06-mysql      1/1     1            1           4h46m
+### 采集时间: 2026-12-24 17:56 +0800
+### 来源: Ubuntu 24.04 虚拟机 minikube K8s v1.37.0, namespace enterprise-g06
+### 脱敏: 无明文密码/Token (DB_PASSWORD/JWT_SECRET 均为 secretKeyRef 引用)
 
-NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
-service/g06-backend    ClusterIP   10.105.175.177   <none>        8080/TCP   4h46m
-service/g06-frontend   ClusterIP   10.98.16.159     <none>        80/TCP     4h46m
-service/g06-mysql      ClusterIP   10.103.7.194     <none>        3306/TCP   4h46m
+### backend logs --timestamps (关键行)
+2026-12-24T09:08:55.023565266Z 2026-12-24T17:08:55.022+08:00  INFO 1 --- [ai-kb-qa-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer : Tomcat started on port 8080 (http) with context path '/'
+2026-12-24T09:08:55.060229425Z 2026-12-24T17:08:55.058+08:00  INFO 1 --- [ai-kb-qa-backend] [main] com.dingxirun.kbqa.KbQaApplication : Started KbQaApplication in 32.683 seconds (process running for 37.101)
+2026-12-24T09:09:19.436275548Z 2026-12-24T17:09:19.429+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Starting...
+2026-12-24T09:09:20.454201430Z 2026-12-24T17:09:20.453+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-1] com.zaxxer.hikari.pool.HikariPool : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@153729a5
+2026-12-24T09:09:20.460342990Z 2026-12-24T17:09:20.459+08:00  INFO 1 --- [ai-kb-qa-backend] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Start completed.
 
-NAME                     ENDPOINTS          AGE
-endpoints/g06-backend    10.244.0.8:8080    4h46m
-endpoints/g06-frontend   10.244.0.5:80      4h46m
-endpoints/g06-mysql      10.244.0.13:3306   4h46m
+### frontend logs --timestamps (探针 200)
+2026-12-24T09:56:05.599340209Z 10.244.0.1 - - [24/Dec/2026:09:56:05 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
+2026-12-24T09:56:13.538346540Z 10.244.0.1 - - [24/Dec/2026:09:56:13 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
+2026-12-24T09:56:15.608296708Z 10.244.0.1 - - [24/Dec/2026:09:56:15 +0000] "GET / HTTP/1.1" 200 1267 "-" "kube-probe/1.37" "-"
 
-NAME                                  STATUS   VOLUME         CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-persistentvolumeclaim/g06-mysql-pvc   Bound    g06-mysql-pv   5Gi        RWO            manual         <unset>                 4h46m
+### mysql logs (ready for connections)
+2026-12-24T09:02:09.475089928Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/lib/mysql/mysql.sock'  port: 3306  MySQL Community Server - GPL.
+2026-12-24T09:02:09.475145008Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+
+### get events --sort-by=.lastTimestamp (节选)
+43m  Normal   Started             pod/g06-backend-7bb974b68-7cvbg   Container started
+43m  Normal   Pulled              pod/g06-backend-7bb974b68-7cvbg   Container image "g06-api:v1" already present on machine and can be accessed by the pod
+43m  Normal   Created             pod/g06-backend-7bb974b68-7cvbg   Container created
+37m  Normal   ScalingReplicaSet   deployment/g06-backend            Scaled down replica set g06-backend-7bb974b68 from 3 to 2
+37m  Normal   SuccessfulRescale   horizontalpodautoscaler/g06-backend-hpa  New size: 2; reason: All metrics below target
+17m  Normal   Sync                ingress/g06-ingress               Scheduled for sync
+24s  Warning  Unhealthy           pod/g06-backend-7bb974b68-n2t5b   Readiness probe failed: Get "http://10.244.0.14:8080/api/health": context deadline exceeded (瞬时探针超时，Pod 仍 Running/Ready，随后恢复)

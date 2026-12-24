@@ -1,31 +1,24 @@
 # 02 Compose 证据（4.2）
 
-> 状态：**部分采集**（2026-12-22 20:56:13 +0800）。`docker compose config` 真实输出（密码字段已 `REDACTED`）与观察结论见本目录 `真机采集记录_G06.md`。
-> Compose 编排**未在本机启动**（`docker compose ps` 为空），实际部署形态为 minikube/K8s；因此"重建 MySQL 容器验证数据持久"未执行，未伪造任何容器启动/日志输出。
+> 状态：✅ 已采集。`docker compose config / up -d / ps / logs --timestamps` 真实执行，三核心服务 healthy、前端 200、反代后端 database=UP；
+> **删除并重建 MySQL 容器后 sys_user=10 / chat_message=20 不变**（具名卷持久）。详见 `真机采集记录_G06.md`。
+> 说明：完整 compose 含 Ollama（4B 模型约 2.5G）超虚拟机内存，故用 `--no-deps` 起考查要求的三核心服务；Ollama/RAG 为扩展服务，不在 4.2 三服务要求内。
 
 ## 需提供的证据
 
 ```bash
-docker compose config > 01-compose-config.log      # 配置校验（已真实执行并脱敏）
-docker compose up -d --build | tee 02-compose-up.log
-docker compose ps | tee 03-ps.log                  # 已真实执行：空表
-docker compose logs --timestamps | tee 04-logs.log
+docker compose config
+docker compose up -d --no-deps mysql backend frontend
+docker compose ps
+docker compose logs --timestamps
+# 数据持久：
+docker compose stop mysql && docker compose rm -f mysql && docker compose up -d mysql
+docker compose exec -T mysql env MYSQL_PWD=*** mysql -uroot -N -e "SELECT COUNT(*) FROM ai_kb_qa.chat_message;"
 ```
 
-重点验证"删除并重建 MySQL 容器后数据仍在"（**待补做**）：
+## 观察结论（详见 `真机采集记录_G06.md`）
 
-```bash
-docker compose stop mysql
-docker compose rm -f mysql
-docker compose up -d mysql
-docker compose exec mysql mysql -uroot -p$MYSQL_ROOT_PASSWORD -e "SELECT COUNT(*) FROM ai_kb_qa.chat_message;" | tee 05-data-persist.log
-```
-
-## 观察结论（已填写，详见 `真机采集记录_G06.md` 第 4 节）
-
-- 服务组成：真实为 **6 个服务**（mysql / ollama / ollama-init / rag-service / backend / frontend），非模板所写"三服务"；`docker compose ps` 为空（Compose 未启动）。
-- `depends_on: condition: service_healthy` 串联 mysql → rag-service → backend → frontend；健康检查只引用 `$MYSQL_ROOT_PASSWORD` 变量，无明文口令。
-- MySQL 具名数据卷 `mysql_data:/var/lib/mysql` 声明存在（真实配置）；K8s 侧 `g06-mysql-pvc Bound 5Gi RWO` 为等效的真实持久化证据。
-- 只对外暴露前端端口：**与真实配置不符**，实际发布 5173 / 8080 / 3307 / 11434，为联调便利，已在记录中如实指出。
-- 重建 MySQL 容器后 chat_message 行数：**未实机验证**，不填数字。
-- 采集时间：2026-12-22 20:56:13 +0800；脱敏：是。
+- 自定义网络 `kbqa-net`、MySQL 具名卷 `mysql_data`、环境变量注入、`depends_on: service_healthy` 有序启动。
+- frontend/backend/mysql 三服务全 healthy；前端 `5173` 返回 200，经反代 `/api/health` database=UP。
+- 删除并重建 MySQL 容器，具名卷 `ai-kb-qa_mysql_data` 仍在、行数不变，数据持久成立。
+- 端口为联调发布 5173/8080/3307，生产建议只留前端由 nginx 反代（已如实说明）。
