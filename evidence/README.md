@@ -32,6 +32,17 @@
 - `--previous` 无历史日志时写明原因，不得伪造。
 - 文档与证据中的 Namespace、Host、服务名保持一致。
 
+## 环境限制与仍待补做项（如实列明）
+
+真机为 2 核 CPU 的 VMware 虚拟机，宿主资源争抢导致 load average 在 4~52 间剧烈波动，出现过 apiserver `net/http: TLS handshake timeout`、`NodeNotReady`、`FailedScheduling: Insufficient cpu`、`FailedGetResourceMetric`。因此以下项目**未取得输出，也未伪造**：
+
+1. `07-incident` 的 F1 注入演练（CrashLoopBackOff）：新 Pod 会因 CPU 不足停在 FailedScheduling，无法进入应用启动阶段；
+2. `02-compose` 的 Compose 容器启动与"重建 MySQL 后行数仍在"验证：实际部署形态为 minikube/K8s，Compose 未启动；
+3. `05-release-rollback` 的 `ImagePullBackOff` 事件与手动 `kubectl scale` 2→3：前者被 FailedScheduling 覆盖，后者在资源已满时无意义；
+4. `06-hpa` 的压测扩容 2→4：metrics API 不可用且节点 CPU 无余量，按方案采用"HPA YAML + requests.cpu + dry-run + describe hpa"替代方案并说明四种判据。
+
+上述命令清单均保留在各子目录 `README.md`，可在资源充足的机器上直接补做。
+
 ## 采集前置
 
 见 `docs/K8s部署说明.md`：创建 Secret、构建并加载镜像、启用 ingress + metrics-server、配置 hosts。

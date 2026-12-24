@@ -3,7 +3,7 @@
 > 状态：✅ 已采集。真实输出见 `真机采集记录_G06.md` 与 `真机输出_原始日志.txt`。
 > 脱敏：无明文口令/Token，`DB_PASSWORD`/`JWT_SECRET` 为 secretKeyRef 引用。
 
-## 需提供的证据
+## 需提供的证据（已真实执行）
 
 ```bash
 kubectl logs deploy/g06-backend -n enterprise-g06 --timestamps

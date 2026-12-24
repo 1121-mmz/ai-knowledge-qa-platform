@@ -8,11 +8,12 @@ FROM maven:3.9-eclipse-temurin-21 AS builder
 WORKDIR /build
 
 # 先只复制 pom.xml，利用 Docker 层缓存：依赖不变时跳过重复下载
-COPY pom.xml ./
+# 注意：build context 为项目根目录（见 compose.yaml），路径需带 backend/ 前缀
+COPY backend/pom.xml ./
 RUN mvn -B -q dependency:go-offline
 
 # 再复制源码并打包（测试在 compose 环境外单独跑，这里跳过以加快构建）
-COPY src ./src
+COPY backend/src ./src
 RUN mvn -B -q clean package -DskipTests
 
 # ---------- 阶段 2：运行 ----------

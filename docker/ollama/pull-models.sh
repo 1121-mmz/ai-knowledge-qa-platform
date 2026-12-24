@@ -14,11 +14,20 @@ until ollama list >/dev/null 2>&1; do
     sleep 3
 done
 
-echo ">>> 拉取回答生成模型 qwen:4b（约 2.5GB，首次较慢）..."
-ollama pull qwen:4b
+pull_if_missing() {
+    model="$1"
+    if ollama list | grep -q "^${model}"; then
+        echo ">>> 模型 $model 已存在，跳过拉取"
+    else
+        echo ">>> 拉取模型 $model（首次较慢）..."
+        ollama pull "$model"
+    fi
+}
 
-echo ">>> 拉取向量嵌入模型 nomic-embed-text（约 270MB）..."
-ollama pull nomic-embed-text
+# 回答生成模型 qwen:4b（约 2.5GB）与向量嵌入模型 nomic-embed-text（约 270MB）
+# 若通过 ollama_data 卷复用了已有模型，这里会自动跳过，避免重复下载。
+pull_if_missing "qwen:4b"
+pull_if_missing "nomic-embed-text"
 
 echo ">>> 已安装模型："
 ollama list
